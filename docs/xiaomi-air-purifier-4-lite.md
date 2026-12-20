@@ -36,9 +36,9 @@ Jumper wires with pins work without soldering. The holes are a bit large, a toot
    ```
    esptool --port /dev/ttyUSB0 write-flash 0x0 firmware.factory.bin
    ```
-6. Pull the mains plug, remove all wires including the bridge, and put it back together.
+6. Pull the mains plug, remove all wires including the bridge, plug all connectors back in and put it back together.
 
 ## Notes
 
 - **Three beeps and it stays off:** the cover is open. It is fine once the cover is closed.
-- Board revisions differ slightly. On ours with Rev 0.5 the connector J8 is empty, that is normal.
+- **Unplugged connectors:** flashing worked with J8 unplugged. Most likely only the power cable on J1 is needed, but we have not tested that. Plug everything back in before closing the housing.
