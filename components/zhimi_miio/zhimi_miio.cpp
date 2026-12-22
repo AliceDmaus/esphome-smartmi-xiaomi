@@ -372,6 +372,13 @@ void ZhimiMiio::process_message_() {
   this->queue_net_change_command_(false);
 
   if (cmd == "get_down") {
+    // The MCU asks for the next command without having answered the poll, so
+    // that answer was lost. Without this, no further poll would ever be sent.
+    if (this->expect_get_prop_result_) {
+      ESP_LOGW(TAG, "No answer to get_prop, polling again");
+      this->expect_get_prop_result_ = false;
+      this->poll_pending_ = false;
+    }
     if (this->command_queue_.empty()) {
       this->send_reply_("down none");
     } else {

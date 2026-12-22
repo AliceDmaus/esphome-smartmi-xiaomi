@@ -38,6 +38,7 @@ captive_portal:
 api:
   encryption:
     key: !secret api_encryption_key
+  reboot_timeout: 0s
 ota:
   - platform: esphome
     password: !secret ota_password
@@ -176,6 +177,8 @@ light:
   - platform: tuya
     name: "Light"
     switch_datapoint: 15
+    # send the last known state at boot instead of "off"
+    restore_mode: RESTORE_DEFAULT_OFF
 
 select:
   - platform: tuya
